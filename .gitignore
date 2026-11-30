@@ -1,0 +1,26 @@
+# Local environments and configuration
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Local chat data (including SQLite journal files)
+/data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
