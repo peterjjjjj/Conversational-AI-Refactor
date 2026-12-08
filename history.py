@@ -60,6 +60,11 @@ class ChatHistory:
             session.flush()  # SQLite assigns the ID when the row is inserted.
             return conversation.id
 
+    def list_conversations(self) -> list[Conversation]:
+        with Session(self.engine) as session:
+            query = select(Conversation).order_by(Conversation.id.desc())
+            return list(session.scalars(query))
+
     def add_message(self, conversation_id: int, role: str, content: str) -> int:
         if role not in ("user", "assistant"):
             raise ValueError("Role must be 'user' or 'assistant'.")
@@ -99,3 +104,16 @@ class ChatHistory:
 
     def close(self) -> None:
         self.engine.dispose()
+
+    def messages_with_status(self, conversation_id: int) -> list[tuple[Message, str | None]]:
+        with Session(self.engine) as session:
+            if session.get(Conversation, conversation_id) is None:
+                raise KeyError(conversation_id)
+            # Keep messages even when they have no associated model reply record.
+            query = (
+                select(Message, Generation.status)
+                .outerjoin(Generation, Generation.reply_id == Message.id)
+                .where(Message.conversation_id == conversation_id)
+                .order_by(Message.id)
+            )
+            return [(message, status) for message, status in session.execute(query)]
