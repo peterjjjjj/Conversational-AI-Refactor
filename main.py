@@ -24,7 +24,7 @@ app = FastAPI(title=app_name, lifespan=lifespan)
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "running in Docker"}
 
 
 class CreateChat(BaseModel):

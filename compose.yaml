@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      CHATBOT_APP_NAME: ${CHATBOT_APP_NAME:-Personal Voice Chatbot}
+      CHATBOT_MODEL_NAME: ${CHATBOT_MODEL_NAME:-kimi-k3.1-pro}
+      MOONSHOT_API_KEY: ${MOONSHOT_API_KEY:-}
+    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/app"]
